@@ -1,0 +1,151 @@
+facility_name,region,n_total,n_stockout,taux_stockout_pct
+Centre de Santé Urbain Ebolowa,Sud,58,19,32.8
+Centre Médical Intégré Batouri,Est,69,22,31.9
+Clinique Communautaire Kumba,Sud-Ouest,58,18,31
+Hôpital Régional Maroua,Extrême-Nord,61,18,29.5
+District Hospital Yaoundé I,Centre,59,17,28.8
+Centre de Santé Urbain Yaoundé I,Centre,62,17,27.4
+Centre Médical Intégré Bamenda,Nord-Ouest,77,21,27.3
+Centre de Santé Urbain Sangmélima,Sud,77,21,27.3
+Hôpital Régional Batouri,Est,66,18,27.3
+District Hospital Guider,Nord,56,15,26.8
+District Hospital Dschang,Ouest,65,17,26.2
+Hôpital Régional Pitoa,Nord,58,15,25.9
+Centre de Santé Urbain Yaoundé II,Centre,66,17,25.8
+District Hospital Mbalmayo,Centre,66,17,25.8
+District Hospital Mbouda,Ouest,59,15,25.4
+Clinique Communautaire Dschang,Ouest,64,16,25
+Hôpital Régional Mbalmayo,Centre,68,17,25
+Centre Médical Intégré Ebolowa,Sud,75,18,24
+Clinique Communautaire Batouri,Est,71,17,23.9
+Hôpital Régional Yaoundé I,Centre,72,17,23.6
+Centre de Santé Urbain Garoua,Nord,70,16,22.9
+District Hospital Maroua,Extrême-Nord,70,16,22.9
+Centre de Santé Urbain Nkongsamba,Littoral,66,15,22.7
+Centre Médical Intégré Pitoa,Nord,62,14,22.6
+Centre de Santé Urbain Bertoua,Est,80,18,22.5
+District Hospital Sangmélima,Sud,71,16,22.5
+Hôpital Régional Mokolo,Extrême-Nord,54,12,22.2
+Clinique Communautaire Guider,Nord,68,15,22.1
+Centre Médical Intégré Mbalmayo,Centre,73,16,21.9
+Centre Médical Intégré Meiganga,Adamaoua,74,16,21.6
+Hôpital Régional Ebolowa,Sud,79,17,21.5
+Hôpital Régional Garoua,Nord,56,12,21.4
+Hôpital Régional Tibati,Adamaoua,84,18,21.4
+Clinique Communautaire Bafoussam,Ouest,61,13,21.3
+District Hospital Douala II,Littoral,89,19,21.3
+District Hospital Batouri,Est,66,14,21.2
+District Hospital Buea,Sud-Ouest,66,14,21.2
+Hôpital Régional Buea,Sud-Ouest,62,13,21
+Hôpital Régional Douala I,Littoral,62,13,21
+Centre Médical Intégré Mbouda,Ouest,67,14,20.9
+Hôpital Régional Yokadouma,Est,53,11,20.8
+Centre de Santé Urbain Bafoussam,Ouest,58,12,20.7
+Centre Médical Intégré Douala I,Littoral,68,14,20.6
+Centre Médical Intégré Sangmélima,Sud,63,13,20.6
+Centre de Santé Urbain Limbe,Sud-Ouest,68,14,20.6
+District Hospital Bafoussam,Ouest,63,13,20.6
+Hôpital Régional Ngaoundéré,Adamaoua,73,15,20.5
+Centre Médical Intégré Garoua,Nord,64,13,20.3
+Centre Médical Intégré Ngaoundéré,Adamaoua,64,13,20.3
+Hôpital Régional Sangmélima,Sud,74,15,20.3
+Clinique Communautaire Bertoua,Est,75,15,20
+Clinique Communautaire Ebolowa,Sud,65,13,20
+Clinique Communautaire Sangmélima,Sud,60,12,20
+Clinique Communautaire Yaoundé II,Centre,70,14,20
+Centre de Santé Urbain Batouri,Est,66,13,19.7
+Clinique Communautaire Wum,Nord-Ouest,76,15,19.7
+District Hospital Bamenda,Nord-Ouest,66,13,19.7
+Hôpital Régional Kumba,Sud-Ouest,71,14,19.7
+Hôpital Régional Yaoundé II,Centre,61,12,19.7
+Centre de Santé Urbain Maroua,Extrême-Nord,56,11,19.6
+Centre de Santé Urbain Douala I,Littoral,72,14,19.4
+Clinique Communautaire Ngaoundéré,Adamaoua,67,13,19.4
+Hôpital Régional Meiganga,Adamaoua,57,11,19.3
+Centre de Santé Urbain Mokolo,Extrême-Nord,89,17,19.1
+Centre Médical Intégré Yokadouma,Est,58,11,19
+Centre de Santé Urbain Dschang,Ouest,63,12,19
+District Hospital Kumba,Sud-Ouest,48,9,18.8
+Centre Médical Intégré Kumba,Sud-Ouest,70,13,18.6
+District Hospital Bertoua,Est,70,13,18.6
+Centre Médical Intégré Maroua,Extrême-Nord,65,12,18.5
+Clinique Communautaire Bamenda,Nord-Ouest,49,9,18.4
+Clinique Communautaire Buea,Sud-Ouest,66,12,18.2
+Centre de Santé Urbain Tibati,Adamaoua,67,12,17.9
+Hôpital Régional Limbe,Sud-Ouest,56,10,17.9
+Clinique Communautaire Maroua,Extrême-Nord,74,13,17.6
+Clinique Communautaire Mokolo,Extrême-Nord,85,15,17.6
+District Hospital Ebolowa,Sud,74,13,17.6
+Centre Médical Intégré Kribi,Sud,64,11,17.2
+Centre de Santé Urbain Yokadouma,Est,64,11,17.2
+District Hospital Limbe,Sud-Ouest,58,10,17.2
+Centre Médical Intégré Wum,Nord-Ouest,82,14,17.1
+Hôpital Régional Kousseri,Extrême-Nord,82,14,17.1
+Centre Médical Intégré Yaoundé I,Centre,83,14,16.9
+Centre de Santé Urbain Douala II,Littoral,59,10,16.9
+Clinique Communautaire Yokadouma,Est,83,14,16.9
+Centre Médical Intégré Mokolo,Extrême-Nord,66,11,16.7
+Centre de Santé Urbain Wum,Nord-Ouest,72,12,16.7
+Hôpital Régional Mbouda,Ouest,72,12,16.7
+Centre de Santé Urbain Mbalmayo,Centre,79,13,16.5
+Clinique Communautaire Meiganga,Adamaoua,73,12,16.4
+District Hospital Tibati,Adamaoua,55,9,16.4
+Clinique Communautaire Yaoundé I,Centre,56,9,16.1
+Centre Médical Intégré Guider,Nord,81,13,16
+District Hospital Wum,Nord-Ouest,50,8,16
+Clinique Communautaire Kousseri,Extrême-Nord,63,10,15.9
+District Hospital Douala I,Littoral,63,10,15.9
+District Hospital Pitoa,Nord,63,10,15.9
+District Hospital Kribi,Sud,51,8,15.7
+Centre Médical Intégré Tibati,Adamaoua,84,13,15.5
+District Hospital Ngaoundéré,Adamaoua,65,10,15.4
+District Hospital Yokadouma,Est,65,10,15.4
+District Hospital Meiganga,Adamaoua,85,13,15.3
+Centre Médical Intégré Nkongsamba,Littoral,66,10,15.2
+Centre de Santé Urbain Mbouda,Ouest,66,10,15.2
+Clinique Communautaire Mbouda,Ouest,53,8,15.1
+Centre de Santé Urbain Bamenda,Nord-Ouest,60,9,15
+Clinique Communautaire Tibati,Adamaoua,80,12,15
+District Hospital Kousseri,Extrême-Nord,67,10,14.9
+Centre de Santé Urbain Kousseri,Extrême-Nord,61,9,14.8
+Hôpital Régional Bertoua,Est,54,8,14.8
+Centre Médical Intégré Kousseri,Extrême-Nord,68,10,14.7
+Hôpital Régional Dschang,Ouest,75,11,14.7
+Centre Médical Intégré Bafoussam,Ouest,83,12,14.5
+Centre de Santé Urbain Guider,Nord,62,9,14.5
+Clinique Communautaire Douala I,Littoral,76,11,14.5
+District Hospital Kumbo,Nord-Ouest,55,8,14.5
+Centre Médical Intégré Dschang,Ouest,77,11,14.3
+Hôpital Régional Bafoussam,Ouest,70,10,14.3
+District Hospital Garoua,Nord,71,10,14.1
+Centre de Santé Urbain Kribi,Sud,57,8,14
+Centre Médical Intégré Limbe,Sud-Ouest,58,8,13.8
+Clinique Communautaire Garoua,Nord,73,10,13.7
+Centre de Santé Urbain Pitoa,Nord,59,8,13.6
+Hôpital Régional Douala II,Littoral,67,9,13.4
+Clinique Communautaire Douala II,Littoral,84,11,13.1
+Hôpital Régional Guider,Nord,61,8,13.1
+Hôpital Régional Kumbo,Nord-Ouest,63,8,12.7
+Centre de Santé Urbain Meiganga,Adamaoua,72,9,12.5
+Clinique Communautaire Kumbo,Nord-Ouest,66,8,12.1
+Clinique Communautaire Limbe,Sud-Ouest,83,10,12
+District Hospital Nkongsamba,Littoral,59,7,11.9
+Centre de Santé Urbain Ngaoundéré,Adamaoua,68,8,11.8
+Centre Médical Intégré Buea,Sud-Ouest,61,7,11.5
+Hôpital Régional Kribi,Sud,61,7,11.5
+Hôpital Régional Nkongsamba,Littoral,61,7,11.5
+Centre Médical Intégré Douala II,Littoral,53,6,11.3
+Centre de Santé Urbain Kumbo,Nord-Ouest,72,8,11.1
+Centre Médical Intégré Bertoua,Est,64,7,10.9
+Clinique Communautaire Nkongsamba,Littoral,67,7,10.4
+Hôpital Régional Bamenda,Nord-Ouest,67,7,10.4
+Centre Médical Intégré Yaoundé II,Centre,61,6,9.8
+Centre de Santé Urbain Buea,Sud-Ouest,64,6,9.4
+District Hospital Yaoundé II,Centre,54,5,9.3
+Clinique Communautaire Kribi,Sud,77,7,9.1
+Centre Médical Intégré Kumbo,Nord-Ouest,69,6,8.7
+District Hospital Mokolo,Extrême-Nord,69,6,8.7
+Hôpital Régional Wum,Nord-Ouest,62,5,8.1
+Clinique Communautaire Pitoa,Nord,50,4,8
+Clinique Communautaire Mbalmayo,Centre,63,5,7.9
+Centre de Santé Urbain Kumba,Sud-Ouest,62,4,6.5

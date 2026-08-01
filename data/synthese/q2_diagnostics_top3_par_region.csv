@@ -1,0 +1,33 @@
+region,diagnosis,nb_cas
+Adamaoua,Diarrhée,130
+Adamaoua,Anémie,127
+Adamaoua,Diabète,119
+Centre,Typhoïde,128
+Centre,Anémie,110
+Centre,Diabète,108
+Centre,Malnutrition,108
+Est,Paludisme,134
+Est,Infection Respiratoire,119
+Est,Hypertension,115
+Extrême-Nord,Diarrhée,127
+Extrême-Nord,Diabète,116
+Extrême-Nord,Paludisme,113
+Littoral,Typhoïde,118
+Littoral,Tuberculose,117
+Littoral,Anémie,111
+Nord,Tuberculose,126
+Nord,Anémie,122
+Nord,Malnutrition,109
+Nord-Ouest,Hypertension,121
+Nord-Ouest,Anémie,112
+Nord-Ouest,Infection Respiratoire,108
+Nord-Ouest,Paludisme,108
+Ouest,Tuberculose,118
+Ouest,Malnutrition,115
+Ouest,Anémie,113
+Sud,Malnutrition,131
+Sud,Paludisme,110
+Sud,Anémie,108
+Sud-Ouest,Infection Respiratoire,110
+Sud-Ouest,Malnutrition,106
+Sud-Ouest,Anémie,105

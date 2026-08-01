@@ -1,0 +1,274 @@
+---
+title: "Analyse des consultations de sante"
+subtitle: "Programme de sante publique - Cameroun"
+author: "Analyste junior - Programme sante publique"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: true
+    css: styles_rapport.css
+    df_print: kable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.align = "center")
+
+library(dplyr)
+library(readr)
+library(knitr)
+library(scales)
+
+racine <- ".."
+chemin_donnees <- file.path(racine, "data/clean/sante_cameroun_analyse.rds")
+
+if (!file.exists(chemin_donnees)) {
+  stop("Donnees introuvables. Executez d'abord source('scripts/run_all.R') ",
+       "depuis la racine du projet avant de generer ce rapport.")
+}
+
+donnees <- readRDS(chemin_donnees)
+
+lire_synthese <- function(nom) read_csv(file.path(racine, "data/synthese", nom), show_col_types = FALSE)
+
+q1  <- lire_synthese("q1_consultations_par_region.csv")
+q2g <- lire_synthese("q2_diagnostics_global.csv")
+q3r <- lire_synthese("q3_cout_par_region.csv")
+q4r <- lire_synthese("q4_stockout_par_region.csv")
+q4c <- lire_synthese("q4_stockout_par_centre.csv")
+q5  <- lire_synthese("q5_assurance.csv")
+q7s <- lire_synthese("q7_paludisme_par_saison.csv")
+q8  <- lire_synthese("q8_type_consultation.csv")
+q9  <- lire_synthese("q9_top10_centres.csv")
+q10 <- lire_synthese("q10_budget_par_region.csv")
+stats_num <- lire_synthese("stats_variables_numeriques.csv")
+```
+
+# Contexte
+
+<div class="encadre-contexte">
+Ce rapport presente l'analyse des donnees de consultations collectees dans plusieurs
+centres de sante repartis sur les 10 regions du Cameroun, dans le cadre d'un
+programme de sante publique mene en partenariat avec le ministere de la sante.
+
+Les donnees brutes collectees sur le terrain contenaient de nombreux problemes
+de qualite courants dans ce type de contexte (valeurs manquantes, doublons,
+fautes de saisie, categories incoherentes, formats de date multiples, valeurs
+aberrantes). Ce rapport documente la demarche de nettoyage, presente les
+principaux enseignements de l'analyse, et formule des recommandations
+actionnables pour le ministere.
+</div>
+
+**Perimetre analyse :** `r comma(nrow(donnees))` consultations, sur
+`r n_distinct(donnees$region)` regions et `r n_distinct(donnees$facility_name)`
+centres de sante, du `r format(min(donnees$consultation_date), "%d %B %Y")` au
+`r format(max(donnees$consultation_date), "%d %B %Y")`.
+
+# Methodologie
+
+Le traitement suit un pipeline reproductible en 6 etapes (dossier `scripts/`) :
+
+1. **Import** des donnees brutes (`sante_cameroun_raw.csv`, 10 300 lignes)
+2. **Exploration** systematique de chaque colonne pour detecter les anomalies
+3. **Nettoyage** : correction et documentation de chaque probleme identifie
+4. **Transformation** : creation de variables d'analyse (tranche d'age, saison, categories de cout, etc.)
+5. **Analyse business** : reponses chiffrees a 10 questions metier
+6. **Statistiques descriptives** : synthese des tendances generales
+
+## Problemes de qualite identifies et corriges
+
+| Probleme | Description | Traitement applique |
+|---|---|---|
+| Doublons | Lignes strictement dupliquees et doublons "logiques" (meme patient/date/centre) | Suppression, conservation de la 1re occurrence |
+| Region manquante ou incoherente | 518 valeurs manquantes + variantes (`LITTORAL`, `sud ouest`, `Ctr`...) | Reconstruction fiable a partir du district (correspondance officielle 1 district = 1 region) |
+| Genre incoherent | `Male/male/M/Masculin`, `Female/female/F/Feminin` | Standardisation en `Homme` / `Femme`, valeurs manquantes -> `Non renseigné` |
+| Dates au format mixte | Melange `AAAA-MM-JJ` et `JJ/MM/AAAA` | Detection automatique du format et conversion en type Date unique |
+| Ages invalides | Valeurs negatives (-5) ou impossibles (140, 222 ans) | Invalidees (`NA`), non imputees arbitrairement |
+| Couts invalides | Valeurs negatives (-100) et sentinelles extremes (9999, 50000) | Invalidees (`NA`), non imputees arbitrairement |
+| Diagnostic / assurance manquants | 800 et 520 valeurs manquantes respectivement | Recodage en categorie explicite `Non renseigné` (information conservee, pas de perte de ligne) |
+
+Le detail complet est consultable dans `data/clean/rapport_nettoyage.md`.
+
+# Indicateurs cles
+
+```{r kpis}
+kpi_stockout <- percent(mean(donnees$est_rupture_stock), accuracy = 0.1)
+kpi_non_assures <- percent(mean(donnees$insurance_status == "Uninsured"), accuracy = 0.1)
+kpi_cout_moyen <- number(mean(donnees$treatment_cost, na.rm = TRUE), accuracy = 0.1)
+kpi_age_moyen <- number(mean(donnees$patient_age, na.rm = TRUE), accuracy = 0.1)
+```
+
+<div class="kpi-bloc"><b>`r comma(nrow(donnees))`</b>Consultations analysees</div>
+<div class="kpi-bloc"><b>`r kpi_stockout`</b>Taux de rupture de stock</div>
+<div class="kpi-bloc"><b>`r kpi_non_assures`</b>Patients non assures</div>
+<div class="kpi-bloc"><b>`r kpi_cout_moyen`</b>Cout moyen du traitement</div>
+<div class="kpi-bloc"><b>`r kpi_age_moyen` ans</b>Age moyen des patients</div>
+
+# Resultats de l'analyse business
+
+## Charge d'activite par region
+
+```{r fig-region, out.width="85%"}
+include_graphics(file.path(racine, "figures/01_consultations_par_region.png"))
+```
+
+```{r tab-q1}
+kable(head(q1, 5), col.names = c("Region", "Consultations", "Part (%)"),
+      caption = "Top 5 des regions par volume de consultations")
+```
+
+La region **`r q1$region[1]`** concentre la plus forte activite
+(`r comma(q1$nb_consultations[1])` consultations, `r q1$part_pct[1]`% du total).
+
+## Profil epidemiologique
+
+```{r fig-diag, out.width="85%"}
+include_graphics(file.path(racine, "figures/02_top_diagnostics.png"))
+```
+
+```{r tab-q2}
+kable(q2g, col.names = c("Diagnostic", "Cas", "Part (%)"),
+      caption = "Repartition des diagnostics")
+```
+
+```{r test-chi2}
+table_diag_region <- donnees %>%
+  filter(diagnosis != "Non renseigné") %>%
+  count(region, diagnosis) %>%
+  tidyr::pivot_wider(names_from = diagnosis, values_from = n, values_fill = 0) %>%
+  tibble::column_to_rownames("region")
+
+test_chi2 <- chisq.test(as.matrix(table_diag_region))
+chi2_significatif <- test_chi2$p.value < 0.05
+```
+
+Un test du Khi-deux d'independance (diagnostic x region) donne
+X² = `r number(test_chi2$statistic, accuracy = 0.1)` (ddl = `r test_chi2$parameter`,
+p = `r number(test_chi2$p.value, accuracy = 0.001)`).
+`r if (chi2_significatif) "Cette p-value confirme que le profil epidemiologique **varie significativement selon la region**, ce qui justifie des strategies de prevention differenciees plutot qu'une approche nationale uniforme." else "Cette p-value (> 0.05) **n'indique pas de difference statistiquement significative** du profil de diagnostics entre regions : les pathologies dominantes (Anemie, Malnutrition, Infections respiratoires...) touchent les 10 regions dans des proportions comparables. Les priorites de prevention peuvent donc s'appuyer sur un socle national commun, tout en gardant un suivi regional pour detecter d'eventuels ecarts emergents."`
+
+### Saisonnalite du paludisme
+
+```{r fig-saison, out.width="85%"}
+include_graphics(file.path(racine, "figures/08_paludisme_saisonnalite.png"))
+```
+
+```{r tab-q7}
+kable(q7s, col.names = c("Saison", "Cas de paludisme"),
+      caption = "Cas de paludisme par saison")
+```
+
+## Cout des soins
+
+```{r fig-cout, out.width="85%"}
+include_graphics(file.path(racine, "figures/05_cout_par_region.png"))
+```
+
+```{r tab-q3}
+kable(q3r, col.names = c("Region", "Cout moyen", "Cout median", "Cout total", "N"),
+      caption = "Cout de traitement par region")
+```
+
+```{r tab-q10}
+kable(head(q10, 5), col.names = c("Region", "Cout total", "Part du budget (%)"),
+      caption = "Poids budgetaire estime par region (top 5)")
+```
+
+## Disponibilite des medicaments
+
+```{r fig-stockout, out.width="85%"}
+include_graphics(file.path(racine, "figures/03_rupture_stock_region.png"))
+```
+
+```{r tab-q4}
+kable(q4r, col.names = c("Region", "N consultations", "N ruptures", "Taux de rupture (%)"),
+      caption = "Taux de rupture de stock par region")
+```
+
+```{r tab-q4c}
+kable(head(q4c, 5), col.names = c("Centre de sante", "Region", "N consultations", "N ruptures", "Taux de rupture (%)"),
+      caption = "Centres les plus touches par les ruptures de stock (top 5, min. 20 consultations)")
+```
+
+## Couverture d'assurance
+
+```{r tab-q5}
+kable(q5, col.names = c("Statut d'assurance", "N", "Part (%)", "Cout moyen"),
+      caption = "Couverture d'assurance et cout moyen associe")
+```
+
+## Types de consultation et centres les plus actifs
+
+```{r fig-types, out.width="70%"}
+include_graphics(file.path(racine, "figures/06_types_consultation.png"))
+```
+
+```{r tab-q9}
+kable(q9, col.names = c("Centre de sante", "Region", "Consultations"),
+      caption = "Top 10 des centres de sante par volume d'activite")
+```
+
+# Statistiques descriptives
+
+```{r tab-stats-num}
+kable(stats_num,
+      col.names = c("Variable", "N", "Moyenne", "Mediane", "Ecart-type", "Variance",
+                     "Min", "Q1", "Q3", "Max", "Asymetrie"),
+      caption = "Statistiques descriptives des variables numeriques")
+```
+
+```{r fig-age-genre, out.width="85%"}
+include_graphics(file.path(racine, "figures/07_age_genre.png"))
+```
+
+```{r fig-evolution, out.width="90%"}
+include_graphics(file.path(racine, "figures/04_evolution_mensuelle.png"))
+```
+
+# Recommandations
+
+<div class="recommandation urgent">
+<b>1. Securiser l'approvisionnement en medicaments dans les regions a fort taux de rupture</b><br/>
+La region **`r q4r$region[1]`** affiche un taux de rupture de stock de
+**`r q4r$taux_stockout_pct[1]`%**. Un audit de la chaine logistique et un
+mecanisme d'alerte de reapprovisionnement precoce sont recommandes en
+priorite pour les centres identifies dans la table des centres les plus touches.
+</div>
+
+<div class="recommandation urgent">
+<b>2. Anticiper la saisonnalite du paludisme</b><br/>
+Les cas de paludisme sont concentres en **`r q7s$saison[which.max(q7s$nb_cas_paludisme)]`**.
+Les campagnes de distribution de moustiquaires et de sensibilisation devraient
+etre programmees en amont de cette periode plutot qu'en reaction.
+</div>
+
+<div class="recommandation">
+<b>3. Renforcer la couverture d'assurance sante</b><br/>
+`r kpi_non_assures` des patients ne disposent d'aucune couverture d'assurance.
+Cibler les regions ou ce taux est le plus eleve pour des campagnes
+d'inscription a la couverture sante universelle reduirait le reste a charge
+des menages.
+</div>
+
+<div class="recommandation">
+<b>4. Capitaliser sur un socle national de prevention commun</b><br/>
+`r if (chi2_significatif) "Le profil de diagnostics differe significativement d'une region a l'autre (test du Khi-deux, p < 0.05) : les plans de sante regionaux devraient etre adaptes au profil epidemiologique local plutot que d'appliquer un plan national unique." else "Le test du Khi-deux ne montre pas de difference statistiquement significative du profil de diagnostics entre regions (p > 0.05) : les memes pathologies dominent partout dans des proportions comparables. Un socle de prevention national commun (anemie, malnutrition, infections respiratoires) peut donc etre deploye uniformement, avec un suivi regional cible principalement sur les ecarts de couts, de stock et de couverture d'assurance identifies ci-dessus."`
+</div>
+
+<div class="recommandation">
+<b>5. Ameliorer la qualite de la collecte de donnees a la source</b><br/>
+Une part significative des enregistrements presentait des valeurs manquantes
+ou incoherentes (genre, diagnostic, assurance, dates). La standardisation des
+formulaires de saisie (listes deroulantes plutot que champs libres, format de
+date unique) reduirait le travail de nettoyage et fiabiliserait le suivi en temps reel.
+</div>
+
+# Conclusion
+
+L'analyse confirme des disparites regionales marquees en matiere de charge de
+consultations, de cout des soins et surtout de disponibilite des medicaments.
+Le dashboard interactif (`dashboard/app.R`) permet au ministere d'explorer ces
+resultats en continu, region par region et periode par periode, afin de
+transformer ces constats en decisions operationnelles.

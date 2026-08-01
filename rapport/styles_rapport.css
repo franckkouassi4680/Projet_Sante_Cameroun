@@ -1,0 +1,75 @@
+/* Charte graphique sante - reprise du dashboard (voir dashboard/www/styles.css) */
+
+body {
+  font-family: 'Segoe UI', -apple-system, Arial, sans-serif;
+  color: #0F172A;
+  background-color: #F5F7FA;
+  line-height: 1.65;
+}
+
+h1.title { color: #0F766E; font-weight: 800; }
+h1, h2, h3 { color: #0F172A; font-weight: 700; }
+
+h1 { border-bottom: 3px solid #14B8A6; padding-bottom: 8px; margin-top: 2.2em; }
+h2 { border-bottom: 1px solid #E2E8F0; padding-bottom: 5px; color: #0F766E; margin-top: 1.8em; }
+
+.toc-content { max-width: 1100px; }
+
+#TOC {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.main-container { max-width: 1100px; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+}
+
+th {
+  background-color: #0F766E;
+  color: white;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+td { padding: 7px 12px; border-bottom: 1px solid #E2E8F0; }
+tr:nth-child(even) { background-color: #F8FAFC; }
+
+.kpi-bloc {
+  display: inline-block;
+  background: linear-gradient(135deg, #ECFDF9 0%, #EFF6FF 100%);
+  border: 1px solid #CFFAFE;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin: 6px 10px 6px 0;
+  font-size: 0.95rem;
+}
+
+.kpi-bloc b { color: #0F766E; font-size: 1.25rem; display: block; }
+
+.recommandation {
+  background-color: #FFFFFF;
+  border-left: 5px solid #0F766E;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 12px 0;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+}
+
+.recommandation.urgent { border-left-color: #DC2626; }
+
+.encadre-contexte {
+  background: linear-gradient(135deg, #ECFDF9 0%, #EFF6FF 100%);
+  border: 1px solid #CFFAFE;
+  border-radius: 12px;
+  padding: 16px 22px;
+  margin: 16px 0;
+}
+
+img { border-radius: 10px; box-shadow: 0 1px 4px rgba(15,23,42,0.08); }

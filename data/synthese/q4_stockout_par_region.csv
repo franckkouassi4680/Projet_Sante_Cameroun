@@ -1,0 +1,11 @@
+region,n_total,n_stockout,taux_stockout_pct
+Est,1004,202,20.1
+Centre,993,196,19.7
+Sud,1006,198,19.7
+Ouest,996,186,18.7
+Nord,954,172,18
+Extrême-Nord,1030,184,17.9
+Adamaoua,1068,184,17.2
+Sud-Ouest,951,162,17
+Littoral,1012,163,16.1
+Nord-Ouest,986,151,15.3

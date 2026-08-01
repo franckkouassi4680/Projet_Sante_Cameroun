@@ -1,0 +1,7 @@
+tranche_age,diagnosis,nb_cas
+0-4 ans,Anémie,105
+5-14 ans,Infection Respiratoire,139
+15-24 ans,Anémie,220
+25-44 ans,Infection Respiratoire,444
+45-64 ans,Malnutrition,196
+65 ans et +,Anémie,45
